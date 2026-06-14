@@ -1,5 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
 @import "tailwindcss";
 
 button{
     cursor: pointer;
+}
+
+@theme{
+    /* color palette */
+    --color-bg-main: #F5E8C7;
+    --color-text-main: #290414;
+    --color-text-accent: #9E7777;
+
+    /* typography */
+    --font-plus-jakarta-sans: "Plus Jakarta Sans", sans-serif;
 }
