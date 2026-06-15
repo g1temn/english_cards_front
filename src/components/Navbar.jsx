@@ -5,9 +5,9 @@ import MenuIcon from "@mui/icons-material/Menu";
 export default function Navbar() {
   return (
     <nav className="font-plus-jakarta-sans flex flex-row justify-between items-center py-3 px-10 min-w-full bg-bg-main fixed">
-      <h1 className="font-extrabold text-3xl text-text-main cursor-pointer">
+      <Link to="/" className="font-extrabold text-3xl text-text-main cursor-pointer">
         English Cards
-      </h1>
+      </Link>
       <div className="hidden sm:flex sm:font-semibold flex-row gap-3">
         <Link
           to="/log-in"
