@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 
 import Home from './views/Home'
 import LogInView from './views/LogInView'
+import SignInView from './views/SignInView'
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Navbar />
       <Home />
       <LogInView />
+      <SignInView />
       <Footer />
     </>
   )

@@ -5,7 +5,7 @@ import FormTextInput from "../components/FormTextInput";
 
 export default function LogInView() {
   return (
-    <section className="w-full h-screen flex flex-row gap-4 items-center justify-center bg-bg-main font-plus-jakarta-sans">
+    <section className="w-full h-screen flex flex-row gap-6 items-center justify-center bg-bg-main font-plus-jakarta-sans">
       <img src={welcomeBackImg} alt="welcome back" className="w-110 h-auto" />
       <form method="POST" className="flex flex-col items-center gap-8 text-xl">
         <h3 className="font-bold text-6xl text-text-main">Log in first</h3>
