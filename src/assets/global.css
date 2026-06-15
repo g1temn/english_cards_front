@@ -2,8 +2,13 @@
 
 @import "tailwindcss";
 
+/* shared styles across all the application */
 button{
     cursor: pointer;
+}
+::selection {
+  background-color: #ffcc00;
+  color: #312700;
 }
 
 @theme{
