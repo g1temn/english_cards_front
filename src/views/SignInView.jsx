@@ -5,7 +5,7 @@ import FormTextInput from "../components/FormTextInput";
 
 export default function SignInView() {
   return (
-    <section className="w-full h-screen flex flex-row gap-4 items-center justify-center bg-bg-main font-plus-jakarta-sans">
+    <section className="w-full h-screen flex flex-row gap-6 items-center justify-center bg-bg-main font-plus-jakarta-sans">
       <img
         src={letUsKnowWhoYouAreImg}
         alt="welcome back"

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import MenuIcon from "@mui/icons-material/Menu";
 
 export default function Navbar() {
@@ -7,12 +9,18 @@ export default function Navbar() {
         English Cards
       </h1>
       <div className="hidden sm:flex sm:font-semibold flex-row gap-3">
-        <button className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white">
+        <Link
+          to="/log-in"
+          className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center"
+        >
           Log in
-        </button>
-        <button className="text-lg border-4 py-0.5 px-3.5 rounded-md text-text-main border-text-main">
+        </Link>
+        <Link
+          to="/sign-in"
+          className="text-lg border-4 py-0.5 px-3.5 rounded-md text-text-main border-text-main"
+        >
           Sign up
-        </button>
+        </Link>
       </div>
       <button className="block sm:hidden">
         <MenuIcon sx={{ fontSize: 35 }} />

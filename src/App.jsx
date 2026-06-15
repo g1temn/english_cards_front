@@ -1,21 +1,25 @@
-import { useState } from 'react'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from './views/Home'
-import LogInView from './views/LogInView'
-import SignInView from './views/SignInView'
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
+import Home from "./views/Home";
+import LogInView from "./views/LogInView";
+import SignInView from "./views/SignInView";
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <Navbar />
-      <Home />
-      <LogInView />
-      <SignInView />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/log-in" element={<LogInView />} />
+        <Route path="/sign-in" element={<SignInView />} />
+      </Routes>
       <Footer />
-    </>
-  )
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
