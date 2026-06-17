@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "title": "serendipity",
+    "meaning": "The occurrence and development of events by chance in a happy or beneficial way. It refers to finding something good without looking for it.",
+    "phonetics": "/ˌser.ənˈdɪp.ə.t̬i/"
+  },
+  {
+    "id": 2,
+    "title": "ephemeral",
+    "meaning": "Lasting for a very short time; transient. It is often used to describe things like blooming flowers, brief moments, or fleeting emotions.",
+    "phonetics": "/ɪˈfem.ɚ.əl/"
+  },
+  {
+    "id": 3,
+    "title": "labyrinth",
+    "meaning": "A complicated irregular network of passages or paths in which it is difficult to find one's way; a maze. It can also describe a highly complex situation.",
+    "phonetics": "/ˈlæb.ə.rɪnθ/"
+  },
+  {
+    "id": 4,
+    "title": "catalyst",
+    "meaning": "A substance that increases the rate of a chemical reaction, or a person and thing that precipitates an event or causes significant change.",
+    "phonetics": "/ˈkæt̬.əl.ɪst/"
+  },
+  {
+    "id": 5,
+    "title": "paradox",
+    "meaning": "A seemingly absurd or self-contradictory statement or proposition that, when investigated or explained, may actually prove to be well founded or true.",
+    "phonetics": "/ˈper.ə.dɑːks/"
+  },
+  {
+    "id": 6,
+    "title": "resilient",
+    "meaning": "Able to withstand or recover quickly from difficult conditions. It also describes a substance or object able to spring back into shape.",
+    "phonetics": "/rɪˈzɪl.jənt/"
+  },
+  {
+    "id": 7,
+    "title": "eloquent",
+    "meaning": "Fluent or persuasive in speaking or writing. It implies a clear, strong, and highly expressive way of communicating an idea or feeling.",
+    "phonetics": "/ˈel.ə.kwənt/"
+  }
+]
