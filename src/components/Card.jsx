@@ -1,0 +1,27 @@
+import { useState } from "react";
+
+export default function Card(props) {
+  const { cardTitle, cardPhonetics, cardMeaning } = props;
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  return (
+    <div
+      onClick={() => setIsFlipped(!isFlipped)}
+      className="h-40 w-full cursor-pointer perspective-[1000px]"
+    >
+      <div
+        className={`relative w-full h-full transition-all duration-500 transform-3d ${
+          isFlipped ? "transform-[rotateY(180deg)]" : ""
+        }`}
+      >
+        <div className="absolute inset-0 w-full h-full bg-bg-main brightness-95 flex items-center justify-center text-2xl font-medium rounded-sm drop-shadow-md backface-hidden">
+          {cardTitle}
+        </div>
+        <div className="absolute inset-0 w-full h-full bg-text-main text-white flex flex-col items-center justify-center text-xs px-10 py-0.5 rounded-sm drop-shadow-md backface-hidden transform-[rotateY(180deg)]">
+          <span className="font-bold">{cardPhonetics}</span>
+          <span>{cardMeaning}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
