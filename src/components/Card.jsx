@@ -1,13 +1,15 @@
 import { useState } from "react";
 
 export default function Card(props) {
-  const { cardTitle, cardPhonetics, cardMeaning } = props;
+  const { cardTitle, cardPhonetics, cardMeaning, isForSlider } = props;
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
     <div
       onClick={() => setIsFlipped(!isFlipped)}
-      className="h-40 w-full cursor-pointer perspective-[1000px]"
+      className={`w-full cursor-pointer perspective-[1000px] ${
+        isForSlider ? "h-80" : "h-48"
+      }`}
     >
       <div
         className={`relative w-full h-full transition-all duration-500 transform-3d ${
