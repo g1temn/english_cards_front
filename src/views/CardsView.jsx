@@ -1,13 +1,25 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Card from "../components/Card";
+
 import GridViewIcon from "@mui/icons-material/GridView";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import ShuffleIcon from "@mui/icons-material/Shuffle";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
+import testCardsData from "../utils/testCardsData.json";
+import shuffleArray from "../utils/shuffleArray.js";
+
 export default function CardsView() {
   const [isSlider, setIsSlider] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
+
+  const wordsData = testCardsData;
+
+  const displayedCardsData = useMemo(() => {
+    if (!isShuffled) return wordsData;
+
+    return shuffleArray(wordsData);
+  }, [isShuffled]);
 
   return (
     <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main">
@@ -35,41 +47,14 @@ export default function CardsView() {
         </div>
       </div>
       <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
-        <Card
-          cardTitle="apple"
-          cardMeaning="The word apple has several distinct meanings depending on how it is used. It primarily refers to a crisp, edible fruit, but it is also widely used in common idioms, cultural symbolism, and as a major brand name"
-          cardPhonetics="/ˈæp.əl/"
-        />
+        {displayedCardsData.map((cardData) => (
+          <Card
+            key={cardData.id}
+            cardTitle={cardData.title}
+            cardPhonetics={cardData.phonetics}
+            cardMeaning={cardData.meaning}
+          ></Card>
+        ))}
       </div>
     </section>
   );
