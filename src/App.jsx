@@ -8,6 +8,7 @@ import Home from "./views/Home";
 import LogInView from "./views/LogInView";
 import SignInView from "./views/SignInView";
 import CardsView from "./views/CardsView";
+import Profile from "./views/Profile";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
@@ -15,6 +16,7 @@ function App() {
   return (
     <BrowserRouter>
       <Navbar />
+      <Profile />
       <Routes>
         <Route path="/" element={isAuthenticated ? <CardsView /> : <Home /> } />
         <Route path="/log-in" element={<LogInView />} />
