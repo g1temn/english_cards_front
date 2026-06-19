@@ -37,7 +37,7 @@ export default function CardsView() {
   };
 
   return (
-    <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main">
+    <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main pt-20">
       <div className="flex flex-row justify-between font-semibold h-10 mb-6">
         <button
           title="Add another card"

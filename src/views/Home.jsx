@@ -1,9 +1,6 @@
 import cardsImg from "../assets/images/cards.png"
 import bookImg from "../assets/images/book.png"
 
-import CardsView from "./CardsView";
-
-
 export default function Home() {
   return (
     <>
@@ -19,7 +16,6 @@ export default function Home() {
       <img src={cardsImg} alt="cards" className="w-50 h-auto" />
       <img src={bookImg} alt="book" className="w-42 h-auto" />
     </section>
-    <CardsView />
     </>
   );
 }
