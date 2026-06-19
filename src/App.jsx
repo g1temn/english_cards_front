@@ -15,12 +15,12 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar />
-      <Profile />
+      <Navbar isLoggedIn={isAuthenticated}/>
       <Routes>
-        <Route path="/" element={isAuthenticated ? <CardsView /> : <Home /> } />
+        <Route path="/" element={isAuthenticated ? <CardsView /> : <Home />} />
         <Route path="/log-in" element={<LogInView />} />
         <Route path="/sign-in" element={<SignInView />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
       <Footer />
     </BrowserRouter>

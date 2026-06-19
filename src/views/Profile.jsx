@@ -1,8 +1,9 @@
 import GeneralInfoCard from "../components/GeneralInfoCard";
+import TestResultCard from "../components/TestResultCard";
 
 import StyleIcon from "@mui/icons-material/Style";
-import QuizIcon from '@mui/icons-material/Quiz';
-import ScoreboardIcon from '@mui/icons-material/Scoreboard';
+import QuizIcon from "@mui/icons-material/Quiz";
+import ScoreboardIcon from "@mui/icons-material/Scoreboard";
 
 export default function Profile() {
   const profile = {
@@ -22,7 +23,7 @@ export default function Profile() {
       {/* general info */}
       <div className="w-full flex flex-col gap-3.5 mt-10">
         <h2 className="font-plus-jakarta-sans text-text-main text-3xl font-medium">
-          General info:{" "}
+          General info:
         </h2>
         <div className="w-full grid grid-cols-1 gap-3.5 sm:grid-cols-3">
           <GeneralInfoCard
@@ -44,8 +45,16 @@ export default function Profile() {
       </div>
 
       {/* recent tests' results */}
-      <div className="mt-10 w-full">
-        
+      <div className="mt-10 w-full flex flex-col gap-3.5">
+        <h2 className="font-plus-jakarta-sans text-text-main text-3xl font-medium">
+          Recent tests' results:
+        </h2>
+        <div className="w-full flex flex-col gap-2.5">
+            <TestResultCard testDate="10-10-2026" testScore={90}/>
+            <TestResultCard testDate="10-10-2026" testScore={50}/>
+            <TestResultCard testDate="10-10-2026" testScore={30}/>
+            <TestResultCard testDate="10-10-2026" testScore={10}/>
+        </div>
       </div>
     </section>
   );

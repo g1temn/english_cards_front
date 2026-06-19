@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { motion } from "motion/react"
+
 import Card from "../components/Card";
 
 import GridViewIcon from "@mui/icons-material/GridView";
@@ -72,12 +74,15 @@ export default function CardsView() {
       </div>
       {isSlider ? (
         <div className="flex flex-row items-center justify-center w-full gap-10 mt-40">
-          <button
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+
             onClick={prevSlide}
-            className="bg-text-main rounded-full text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+            className="bg-text-main rounded-full text-white flex items-center justify-center"
           >
             <ArrowLeftIcon sx={{ fontSize: 60 }} />
-          </button>
+          </motion.button>
           <Card
             key={displayedCardsData[currentSlideIndex].id}
             cardTitle={displayedCardsData[currentSlideIndex].title}
@@ -85,12 +90,15 @@ export default function CardsView() {
             cardMeaning={displayedCardsData[currentSlideIndex].meaning}
             isForSlider={true}
           />
-          <button
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+
             onClick={nextSlide}
-            className="bg-text-main rounded-full text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+            className="bg-text-main rounded-full text-white flex items-center justify-center"
           >
             <ArrowRightIcon sx={{ fontSize: 60 }} />
-          </button>
+          </motion.button>
         </div>
       ) : (
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">

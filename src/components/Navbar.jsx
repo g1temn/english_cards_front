@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 
 import MenuIcon from "@mui/icons-material/Menu";
 
-export default function Navbar() {
+export default function Navbar(props) {
+  const { isLoggedIn } = props;
   return (
     <nav className="font-plus-jakarta-sans flex flex-row justify-between items-center py-3 px-10 min-w-full bg-bg-main fixed drop-shadow-md z-10">
       <Link
@@ -12,18 +13,29 @@ export default function Navbar() {
         English Cards
       </Link>
       <div className="hidden sm:flex sm:font-semibold flex-row gap-3">
-        <Link
-          to="/log-in"
-          className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
-        >
-          Log in
-        </Link>
-        <Link
-          to="/sign-in"
-          className="text-lg border-4 py-0.5 px-3.5 rounded-md text-text-main border-text-main hover:bg-text-main hover:text-white transition ease-in duration-150"
-        >
-          Sign up
-        </Link>
+        {isLoggedIn ? (
+          <Link
+            to="/profile"
+            className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+          >
+            Profile
+          </Link>
+        ) : (
+          <>
+            <Link
+              to="/log-in"
+              className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+            >
+              Log in
+            </Link>
+            <Link
+              to="/sign-in"
+              className="text-lg border-4 py-0.5 px-3.5 rounded-md text-text-main border-text-main hover:bg-text-main hover:text-white transition ease-in duration-150"
+            >
+              Sign up
+            </Link>
+          </>
+        )}
       </div>
       <button className="block sm:hidden">
         <MenuIcon sx={{ fontSize: 35 }} />
