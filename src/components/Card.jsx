@@ -8,7 +8,7 @@ export default function Card(props) {
     <div
       onClick={() => setIsFlipped(!isFlipped)}
       className={`w-full cursor-pointer perspective-[1000px] ${
-        isForSlider ? "h-80" : "h-48"
+        isForSlider ? "h-80 max-w-1/2" : "h-48"
       }`}
     >
       <div
