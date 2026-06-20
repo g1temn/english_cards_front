@@ -1,11 +1,14 @@
 import { useState } from "react";
+import { motion } from "motion/react"
 
 export default function Card(props) {
   const { cardTitle, cardPhonetics, cardMeaning, isForSlider } = props;
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <div
+    <motion.div
+      initial={{opacity: 0}}
+      animate={{ opacity: 1 }}
       onClick={() => setIsFlipped(!isFlipped)}
       className={`w-full cursor-pointer perspective-[1000px] ${
         isForSlider ? "h-80 max-w-1/2" : "h-48"
@@ -24,6 +27,6 @@ export default function Card(props) {
           <span>{cardMeaning}</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
