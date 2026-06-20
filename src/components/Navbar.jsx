@@ -16,7 +16,7 @@ export default function Navbar(props) {
         {isLoggedIn ? (
           <Link
             to="/profile"
-            className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+            className="text-xl py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
           >
             Profile
           </Link>

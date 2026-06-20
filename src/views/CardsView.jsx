@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react"
 
 import Card from "../components/Card";
@@ -41,12 +42,12 @@ export default function CardsView() {
   return (
     <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main pt-20">
       <div className="flex flex-row justify-between font-semibold h-10 mb-6">
-        <button
-          title="Add another card"
+        <Link
+          to="/add-new-card"
           className="text-lg py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
         >
           Add new card
-        </button>
+        </Link>
         <div className="flex flex-row gap-5">
           <button
             title={isSlider ? "Switch to grid view" : "Switch to slider view"}
