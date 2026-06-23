@@ -19,12 +19,20 @@ export default function Navbar(props) {
         </Link>
         <div className="hidden sm:flex sm:font-semibold flex-row gap-3">
           {isLoggedIn ? (
-            <Link
-              to="/profile"
-              className="text-xl py-0.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
-            >
-              Profile
-            </Link>
+            <>
+              <Link
+                to="/test"
+                className="text-xl py-1.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+              >
+                Take a test
+              </Link>
+              <Link
+                to="/profile"
+                className="text-xl py-1.5 px-3.5 rounded-md bg-text-main text-white flex items-center justify-center hover:brightness-90 transition ease-in duration-150"
+              >
+                Profile
+              </Link>
+            </>
           ) : (
             <>
               <Link
