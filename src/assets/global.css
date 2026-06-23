@@ -3,6 +3,9 @@
 @import "tailwindcss";
 
 /* shared styles across all the application */
+body{
+    overflow-x: hidden;
+}
 button{
     cursor: pointer;
 }
