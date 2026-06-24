@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { EnglishTestQuestion } from "../components/EnglishTestQuestion";
+import { useNavigate } from 'react-router-dom';
 
 export default function EnglishTestView() {
   const questions = [
@@ -17,6 +18,8 @@ export default function EnglishTestView() {
       rightAnswer: "Lasting for a very short time",
     },
   ];
+
+  const navigate = useNavigate();
 
   const [userAnswers, setUserAnswers] = useState({});
 
@@ -36,7 +39,9 @@ export default function EnglishTestView() {
       }
     });
 
-    alert(`You scored ${score} out of ${questions.length}!`);
+    const percentage = Math.round((score / questions.length) * 100);
+
+    navigate("/test/result", { state: { testScore: percentage } });
   };
 
   return (

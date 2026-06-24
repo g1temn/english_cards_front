@@ -8,7 +8,7 @@ export default function Footer() {
       >
         Explainer video →
       </a>
-      <p>Created by SSHK/g1temn</p>
+      <p className="text-right">Created by SSHK/g1temn</p>
     </footer>
   );
 }
