@@ -11,6 +11,7 @@ import CardsView from "./views/CardsView";
 import Profile from "./views/Profile";
 import AddNewCardView from "./views/AddNewCardView";
 import EnglishTestView from "./views/EnglishTestView";
+import TestResultView from "./views/TestResultView";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
@@ -25,6 +26,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/add-new-card" element={<AddNewCardView />} />
         <Route path="/test" element={<EnglishTestView />} />
+        <Route path="/test/result" element={<TestResultView />} />
       </Routes>
       <Footer />
     </BrowserRouter>
