@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react"
+import { motion } from "motion/react";
 
 import Card from "../components/Card";
 
@@ -78,7 +78,6 @@ export default function CardsView() {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-
             onClick={prevSlide}
             className="bg-text-main rounded-full text-white flex items-center justify-center"
           >
@@ -94,7 +93,6 @@ export default function CardsView() {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-
             onClick={nextSlide}
             className="bg-text-main rounded-full text-white flex items-center justify-center"
           >
