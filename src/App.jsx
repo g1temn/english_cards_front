@@ -13,22 +13,29 @@ import AddNewCardView from "./views/AddNewCardView";
 import EnglishTestView from "./views/EnglishTestView";
 import TestResultView from "./views/TestResultView";
 
+import { MessageProvider } from "./components/MessageProvider";
+
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
 
   return (
     <BrowserRouter>
-      <Navbar isLoggedIn={isAuthenticated}/>
-      <Routes>
-        <Route path="/" element={isAuthenticated ? <CardsView /> : <Home />} />
-        <Route path="/log-in" element={<LogInView />} />
-        <Route path="/sign-in" element={<SignInView />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/add-new-card" element={<AddNewCardView />} />
-        <Route path="/test" element={<EnglishTestView />} />
-        <Route path="/test/result" element={<TestResultView />} />
-      </Routes>
-      <Footer />
+      <MessageProvider>
+        <Navbar isLoggedIn={isAuthenticated} />
+        <Routes>
+          <Route
+            path="/"
+            element={isAuthenticated ? <CardsView /> : <Home />}
+          />
+          <Route path="/log-in" element={<LogInView />} />
+          <Route path="/sign-in" element={<SignInView />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/add-new-card" element={<AddNewCardView />} />
+          <Route path="/test" element={<EnglishTestView />} />
+          <Route path="/test/result" element={<TestResultView />} />
+        </Routes>
+        <Footer />
+      </MessageProvider>
     </BrowserRouter>
   );
 }
