@@ -1,7 +1,10 @@
 import { useState, useRef } from "react";
 import { dictionaryService } from "./dictionaryService";
+import { useMessage } from "../components/MessageProvider";
 
 export const useWordData = () => {
+  const { addMessage } = useMessage();
+
   const [wordData, setWordData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -50,12 +53,14 @@ export const useWordData = () => {
       };
 
       setWordData(wordDataObject);
+      addMessage(`Successfully retrieved data about word "${searchTerm}"`, false);
     } catch (err) {
       setError(err.message || "Something went wrong fetching the word.");
       setWordData({
         phonetic: "",
         definitionsString: "",
       });
+      addMessage(`Failed to retrieve data about word "${searchTerm}"`, true);
     } finally {
       setLoading(false);
     }
