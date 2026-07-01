@@ -74,7 +74,11 @@ export default function CardsView() {
         </div>
       </div>
       {isSlider ? (
-        <div className="flex flex-row items-center justify-center w-full gap-10 mt-40">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="flex flex-row items-center justify-center w-full gap-10 mt-40"
+        >
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
@@ -98,7 +102,7 @@ export default function CardsView() {
           >
             <ArrowRightIcon sx={{ fontSize: 60 }} />
           </motion.button>
-        </div>
+        </motion.div>
       ) : (
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {displayedCardsData.map((cardData) => (
