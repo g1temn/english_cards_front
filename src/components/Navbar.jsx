@@ -42,7 +42,7 @@ export default function Navbar(props) {
                 Log in
               </Link>
               <Link
-                to="/sign-in"
+                to="/sign-up"
                 className="text-lg border-4 py-0.5 px-3.5 rounded-md text-text-main border-text-main hover:bg-text-main hover:text-white transition ease-in duration-150"
               >
                 Sign up

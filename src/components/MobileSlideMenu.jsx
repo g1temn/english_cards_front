@@ -25,14 +25,14 @@ export default function MobileSlideMenu(props) {
             className="hover:text-text-accent transition ease-in duration-150"
             to="/log-in"
           >
-            Log in
+            Log In
           </Link>
           <Link
             onClick={closeMenu}
             className="hover:text-text-accent transition ease-in duration-150"
-            to="/sign-in"
+            to="/sign-up"
           >
-            Sign in
+            Sign Up
           </Link>
         </>
       ) : (
