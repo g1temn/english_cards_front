@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 
 import Home from "./views/Home";
 import LogInView from "./views/LogInView";
-import SignInView from "./views/SignInView";
+import SignUpView from "./views/SignUpView";
 import CardsView from "./views/CardsView";
 import Profile from "./views/Profile";
 import AddNewCardView from "./views/AddNewCardView";
@@ -16,7 +16,7 @@ import TestResultView from "./views/TestResultView";
 import { MessageProvider } from "./components/MessageProvider";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   return (
     <BrowserRouter>
@@ -28,7 +28,7 @@ function App() {
             element={isAuthenticated ? <CardsView /> : <Home />}
           />
           <Route path="/log-in" element={<LogInView />} />
-          <Route path="/sign-in" element={<SignInView />} />
+          <Route path="/sign-up" element={<SignUpView />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/add-new-card" element={<AddNewCardView />} />
           <Route path="/test" element={<EnglishTestView />} />
