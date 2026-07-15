@@ -16,7 +16,7 @@ import TestResultView from "./views/TestResultView";
 import { MessageProvider } from "./components/MessageProvider";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
 
   return (
     <BrowserRouter>
