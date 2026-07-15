@@ -5,7 +5,7 @@ export default function TestResultCard(props) {
 
   return (
     <div className="w-full flex flex-row justify-between items-center rounded-lg border-4 border-text-main p-5">
-      <p className="text-2xl font-medium">Test: {testDate}</p>
+      <p className="text-md font-medium sm:text-2xl">Test: {testDate}</p>
       <div className="w-1/2 flex flex-row items-center gap-4">
         <div className="flex-1 h-3 flex flex-row rounded-full overflow-hidden">
           <motion.div

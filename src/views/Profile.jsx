@@ -8,6 +8,7 @@ import ScoreboardIcon from "@mui/icons-material/Scoreboard";
 export default function Profile() {
   const profile = {
     username: "Kalish",
+    email: "Kalish@Kalish.com",
     signInDate: "12-12-2025",
   };
   return (
@@ -15,6 +16,7 @@ export default function Profile() {
       {/* profile name */}
       <div className="w-full flex flex-col gap-1.5 font-plus-jakarta-sans text-text-main">
         <h2 className="text-5xl font-bold">Hello, {profile.username}!</h2>
+        <h2 className="text-xl opacity-60">{profile.email}</h2>
         <p className="text-xl">
           You joined our community on {profile.signInDate}
         </p>
@@ -50,11 +52,21 @@ export default function Profile() {
           Recent tests' results:
         </h2>
         <div className="w-full flex flex-col gap-2.5">
-            <TestResultCard testDate="10-10-2026" testScore={90}/>
-            <TestResultCard testDate="10-10-2026" testScore={50}/>
-            <TestResultCard testDate="10-10-2026" testScore={30}/>
-            <TestResultCard testDate="10-10-2026" testScore={10}/>
+          <TestResultCard testDate="10-10-2026" testScore={90} />
+          <TestResultCard testDate="10-10-2026" testScore={50} />
+          <TestResultCard testDate="10-10-2026" testScore={30} />
+          <TestResultCard testDate="10-10-2026" testScore={10} />
         </div>
+      </div>
+
+      {/* logout and delete account btns */}
+      <div className="flex flex-col w-full mt-10 gap-2 font-plus-jakarta-sans sm:flex-row">
+        <button className=" text-xl w-full text-white bg-text-main py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit">
+          Logout
+        </button>
+        <button className=" text-xl w-full text-white bg-red-800 py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit">
+          Delete Account
+        </button>
       </div>
     </section>
   );
