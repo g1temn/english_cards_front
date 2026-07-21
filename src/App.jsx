@@ -12,6 +12,9 @@ import Profile from "./views/Profile";
 import AddNewCardView from "./views/AddNewCardView";
 import EnglishTestView from "./views/EnglishTestView";
 import TestResultView from "./views/TestResultView";
+import PageNotFound from "./components/PageNotFound";
+
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import { MessageProvider } from "./components/MessageProvider";
 import { useAuth } from "./components/AuthContext";
@@ -25,16 +28,23 @@ function App() {
       <MessageProvider>
         <Navbar isLoggedIn={isAuthenticated} />
         <Routes>
+          {/* public routes accessable even if you are not authentiacted */}
           <Route
             path="/"
             element={isAuthenticated ? <CardsView /> : <Home />}
           />
           <Route path="/log-in" element={<LogInView />} />
           <Route path="/sign-up" element={<SignUpView />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/add-new-card" element={<AddNewCardView />} />
-          <Route path="/test" element={<EnglishTestView />} />
-          <Route path="/test/result" element={<TestResultView />} />
+
+          {/* protected routes (if one tries to access them without authentication then he/she is navigated to the "log in" page) */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/add-new-card" element={<AddNewCardView />} />
+            <Route path="/test" element={<EnglishTestView />} />
+            <Route path="/test/result" element={<TestResultView />} />
+          </Route>
+
+          <Route path="*" element={<PageNotFound />} />
         </Routes>
         <Footer />
       </MessageProvider>
