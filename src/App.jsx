@@ -14,9 +14,11 @@ import EnglishTestView from "./views/EnglishTestView";
 import TestResultView from "./views/TestResultView";
 
 import { MessageProvider } from "./components/MessageProvider";
+import { useAuth } from "./components/AuthContext";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const { isAuthenticated } = useAuth();
+  // const [isAuthenticated, setIsAuthenticated] = useState(isAuthenticated);
 
   return (
     <BrowserRouter>
