@@ -33,9 +33,20 @@ export default function Card(props) {
         <div className="absolute inset-0 w-full h-full bg-bg-main brightness-95 flex items-center justify-center text-2xl font-medium rounded-sm drop-shadow-md backface-hidden">
           {cardTitle}
         </div>
-        <div className="absolute inset-0 w-full h-full bg-text-main text-white flex flex-col items-center justify-center text-xs px-10 py-0.5 rounded-sm drop-shadow-md backface-hidden transform-[rotateY(180deg)]">
-          <span className="font-bold">{cardPhonetics}</span>
-          <span>{cardMeaning}</span>
+
+        <div 
+          className="absolute inset-0 w-full h-full bg-text-main text-white text-xs rounded-sm drop-shadow-md backface-hidden transform-[rotateY(180deg)] 
+          overflow-y-auto 
+          [&::-webkit-scrollbar]:w-1.5 
+          [&::-webkit-scrollbar-track]:bg-transparent 
+          [&::-webkit-scrollbar-thumb]:bg-white/30 
+          [&::-webkit-scrollbar-thumb]:rounded-full 
+          hover:[&::-webkit-scrollbar-thumb]:bg-white/50"
+        >
+          <div className="flex flex-col items-center justify-center min-h-full px-10 py-4">
+            <span className="font-bold text-center mb-1">{cardPhonetics}</span>
+            <span className="text-center">{cardMeaning}</span>
+          </div>
         </div>
       </div>
 
