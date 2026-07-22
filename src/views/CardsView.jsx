@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 import Card from "../components/Card";
+import EditCardMenu from "../components/EditCardMenu.jsx";
 
 import GridViewIcon from "@mui/icons-material/GridView";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
@@ -10,20 +11,41 @@ import ArrowLeftIcon from "@mui/icons-material/ArrowLeft";
 import ShuffleIcon from "@mui/icons-material/Shuffle";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
-import testCardsData from "../utils/testCardsData.json";
 import shuffleArray from "../utils/shuffleArray.js";
+
+import { cardsService } from "../api/cardsService.js";
+import { useMessage } from "../components/MessageProvider.jsx";
 
 export default function CardsView() {
   const [isSlider, setIsSlider] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
+  const [wordsData, setWordsData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [editingCard, setEditingCard] = useState(null);
+  const { addMessage } = useMessage();
 
-  const wordsData = testCardsData;
+  useEffect(() => {
+    const getCardsData = async () => {
+      setIsLoading(true);
+      try {
+        const cardsData = await cardsService.getCards();
+        setWordsData(cardsData);
+        addMessage("Fetched your cards successfully!", false);
+      } catch (error) {
+        setWordsData([]);
+        addMessage("Couldn't fetch your cards!", true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getCardsData();
+  }, [addMessage]);
 
   const displayedCardsData = useMemo(() => {
     if (!isShuffled) return wordsData;
-
     return shuffleArray(wordsData);
-  }, [isShuffled]);
+  }, [isShuffled, wordsData]);
 
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 
@@ -39,8 +61,54 @@ export default function CardsView() {
     );
   };
 
+  const handleCardDeletion = async (cardIdToRemove) => {
+    try {
+      await cardsService.deleteCardById(cardIdToRemove);
+
+      const updatedWordsData = wordsData.filter(
+        (item) => item.cardId !== cardIdToRemove,
+      );
+      setWordsData(updatedWordsData);
+      addMessage("The card was deleted successfully!", false);
+
+      if (isSlider && currentSlideIndex >= updatedWordsData.length) {
+        setCurrentSlideIndex(Math.max(0, updatedWordsData.length - 1));
+      }
+    } catch (error) {
+      addMessage("Couldn't delete the card!", true);
+    }
+  };
+
+  const handleCardEditing = async (cardIdToEdit, title, phonetics, meaning) => {
+    try {
+      await cardsService.editCardById(cardIdToEdit, title, phonetics, meaning);
+
+      setWordsData((prevData) =>
+        prevData.map((card) =>
+          card.cardId === cardIdToEdit
+            ? { ...card, title, phonetics, meaning }
+            : card,
+        ),
+      );
+
+      addMessage("Card updated successfully!", false);
+      setEditingCard(null);
+    } catch (error) {
+      addMessage("Failed to update the card!", true);
+    }
+  };
+
   return (
     <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main pt-20">
+      <AnimatePresence>
+        {editingCard && (
+          <EditCardMenu
+            cardData={editingCard}
+            onClose={() => setEditingCard(null)}
+            onSave={handleCardEditing}
+          />
+        )}
+      </AnimatePresence>
       <div className="flex flex-row justify-between font-semibold h-10 mb-6">
         <Link
           to="/add-new-card"
@@ -73,7 +141,16 @@ export default function CardsView() {
           </button>
         </div>
       </div>
-      {isSlider ? (
+
+      {isLoading ? (
+        <div className="text-center mt-20 text-3xl text-text-main opacity-80">
+          Loading cards...
+        </div>
+      ) : displayedCardsData.length === 0 ? (
+        <div className="text-center mt-20 text-3xl text-text-main opacity-80">
+          No cards found. Add one to get started!
+        </div>
+      ) : isSlider ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -88,11 +165,15 @@ export default function CardsView() {
             <ArrowLeftIcon sx={{ fontSize: 60 }} />
           </motion.button>
           <Card
-            key={displayedCardsData[currentSlideIndex].id}
+            key={displayedCardsData[currentSlideIndex].cardId}
             cardTitle={displayedCardsData[currentSlideIndex].title}
             cardPhonetics={displayedCardsData[currentSlideIndex].phonetics}
             cardMeaning={displayedCardsData[currentSlideIndex].meaning}
             isForSlider={true}
+            onDelete={() =>
+              handleCardDeletion(displayedCardsData[currentSlideIndex].cardId)
+            }
+            onEdit={() => setEditingCard(displayedCardsData[currentSlideIndex])}
           />
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -105,15 +186,19 @@ export default function CardsView() {
         </motion.div>
       ) : (
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {displayedCardsData.map((cardData) => (
-            <Card
-              key={cardData.id}
-              cardTitle={cardData.title}
-              cardPhonetics={cardData.phonetics}
-              cardMeaning={cardData.meaning}
-              isForSlider={false}
-            />
-          ))}
+          <AnimatePresence>
+            {displayedCardsData.map((cardData) => (
+              <Card
+                key={cardData.cardId}
+                cardTitle={cardData.title}
+                cardPhonetics={cardData.phonetics}
+                cardMeaning={cardData.meaning}
+                isForSlider={false}
+                onDelete={() => handleCardDeletion(cardData.cardId)}
+                onEdit={() => setEditingCard(cardData)}
+              />
+            ))}
+          </AnimatePresence>
         </div>
       )}
     </section>

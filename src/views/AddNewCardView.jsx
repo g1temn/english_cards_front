@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Opacity } from "@mui/icons-material";
 import { motion } from "motion/react";
 import { useWordData } from "../api/useGetWordData";
+import { cardsService } from "../api/cardsService";
+import { useMessage } from "../components/MessageProvider";
 
 export default function AddNewCardView() {
   const [word, setWord] = useState("");
@@ -18,8 +21,25 @@ export default function AddNewCardView() {
     }
   }, [wordData]);
 
+  const { addMessage } = useMessage();
+  const navigate = useNavigate();
+
+  const handleCardCreation = async (e) => {
+    e.preventDefault();
+    try {
+      await cardsService.createCard(word, phonetics, meaning);
+      addMessage("The new card has been created successfully!", false);
+      navigate("/");
+    } catch (error) {
+      addMessage("Couldn't create new card!", true);
+    }
+  };
+
   return (
-    <section className="w-full min-h-screen flex flex-col items-center justify-center gap-3.5 bg-bg-main font-plus-jakarta-sans">
+    <form
+      onSubmit={handleCardCreation}
+      className="w-full min-h-screen flex flex-col items-center justify-center gap-3.5 bg-bg-main font-plus-jakarta-sans"
+    >
       <motion.h2
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -54,6 +74,7 @@ export default function AddNewCardView() {
         onChange={(e) => setMeaning(e.target.value)}
       />
       <motion.button
+        type="button"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="bg-bg-main text-text-main border-text-main border-2 px-4 py-2.5 font-normal rounded-sm"
@@ -62,12 +83,13 @@ export default function AddNewCardView() {
         {loading ? "Fetching..." : "Autocomplete"}
       </motion.button>
       <motion.button
+        type="submit"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="bg-text-main text-white px-4 py-2.5 font-bold rounded-sm"
       >
         Add new card
       </motion.button>
-    </section>
+    </form>
   );
 }
