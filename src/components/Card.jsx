@@ -5,7 +5,14 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 
 export default function Card(props) {
-  const { cardTitle, cardPhonetics, cardMeaning, isForSlider, onDelete } = props;
+  const {
+    cardTitle,
+    cardPhonetics,
+    cardMeaning,
+    isForSlider,
+    onDelete,
+    onEdit,
+  } = props;
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
@@ -15,7 +22,7 @@ export default function Card(props) {
       className={`w-full cursor-pointer perspective-[1000px] flex flex-col ${
         isForSlider ? "max-w-1/2" : ""
       }`}
-      exit={{opacity: 0, scale: 0.5}}
+      exit={{ opacity: 0, scale: 0.5 }}
     >
       <div
         onClick={() => setIsFlipped(!isFlipped)}
@@ -34,6 +41,7 @@ export default function Card(props) {
 
       <div className="mt-2.5 flex flex-row gap-6 w-full h-auto align-center justify-between shrink-0">
         <motion.button
+          onClick={onEdit}
           whileTap={{ scale: 0.95, filter: "brightness(0.8)" }}
           className="bg-blue-300 text-white py-1.5 px-3.5 rounded-lg font-bold w-full flex flex-row gap-1.5 items-center justify-center"
         >

@@ -1,8 +1,9 @@
 import { useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 import Card from "../components/Card";
+import EditCardMenu from "../components/EditCardMenu.jsx";
 
 import GridViewIcon from "@mui/icons-material/GridView";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
@@ -20,6 +21,7 @@ export default function CardsView() {
   const [isShuffled, setIsShuffled] = useState(false);
   const [wordsData, setWordsData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [editingCard, setEditingCard] = useState(null);
   const { addMessage } = useMessage();
 
   useEffect(() => {
@@ -59,8 +61,54 @@ export default function CardsView() {
     );
   };
 
+  const handleCardDeletion = async (cardIdToRemove) => {
+    try {
+      await cardsService.deleteCardById(cardIdToRemove);
+
+      const updatedWordsData = wordsData.filter(
+        (item) => item.cardId !== cardIdToRemove,
+      );
+      setWordsData(updatedWordsData);
+      addMessage("The card was deleted successfully!", false);
+
+      if (isSlider && currentSlideIndex >= updatedWordsData.length) {
+        setCurrentSlideIndex(Math.max(0, updatedWordsData.length - 1));
+      }
+    } catch (error) {
+      addMessage("Couldn't delete the card!", true);
+    }
+  };
+
+  const handleCardEditing = async (cardIdToEdit, title, phonetics, meaning) => {
+    try {
+      await cardsService.editCardById(cardIdToEdit, title, phonetics, meaning);
+
+      setWordsData((prevData) =>
+        prevData.map((card) =>
+          card.cardId === cardIdToEdit
+            ? { ...card, title, phonetics, meaning }
+            : card,
+        ),
+      );
+
+      addMessage("Card updated successfully!", false);
+      setEditingCard(null);
+    } catch (error) {
+      addMessage("Failed to update the card!", true);
+    }
+  };
+
   return (
     <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main pt-20">
+      <AnimatePresence>
+        {editingCard && (
+          <EditCardMenu
+            cardData={editingCard}
+            onClose={() => setEditingCard(null)}
+            onSave={handleCardEditing}
+          />
+        )}
+      </AnimatePresence>
       <div className="flex flex-row justify-between font-semibold h-10 mb-6">
         <Link
           to="/add-new-card"
@@ -95,9 +143,11 @@ export default function CardsView() {
       </div>
 
       {isLoading ? (
-        <div className="text-center mt-20">Loading cards...</div>
+        <div className="text-center mt-20 text-3xl text-text-main opacity-80">
+          Loading cards...
+        </div>
       ) : displayedCardsData.length === 0 ? (
-        <div className="text-center mt-20">
+        <div className="text-center mt-20 text-3xl text-text-main opacity-80">
           No cards found. Add one to get started!
         </div>
       ) : isSlider ? (
@@ -120,6 +170,10 @@ export default function CardsView() {
             cardPhonetics={displayedCardsData[currentSlideIndex].phonetics}
             cardMeaning={displayedCardsData[currentSlideIndex].meaning}
             isForSlider={true}
+            onDelete={() =>
+              handleCardDeletion(displayedCardsData[currentSlideIndex].cardId)
+            }
+            onEdit={() => setEditingCard(displayedCardsData[currentSlideIndex])}
           />
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -132,15 +186,19 @@ export default function CardsView() {
         </motion.div>
       ) : (
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {displayedCardsData.map((cardData) => (
-            <Card
-              key={cardData.cardId}
-              cardTitle={cardData.title}
-              cardPhonetics={cardData.phonetics}
-              cardMeaning={cardData.meaning}
-              isForSlider={false}
-            />
-          ))}
+          <AnimatePresence>
+            {displayedCardsData.map((cardData) => (
+              <Card
+                key={cardData.cardId}
+                cardTitle={cardData.title}
+                cardPhonetics={cardData.phonetics}
+                cardMeaning={cardData.meaning}
+                isForSlider={false}
+                onDelete={() => handleCardDeletion(cardData.cardId)}
+                onEdit={() => setEditingCard(cardData)}
+              />
+            ))}
+          </AnimatePresence>
         </div>
       )}
     </section>
