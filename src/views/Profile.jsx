@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { profileService } from "../api/profileService";
+import { testService } from "../api/testService";
 
 import GeneralInfoCard from "../components/GeneralInfoCard";
 import TestResultCard from "../components/TestResultCard";
@@ -15,6 +16,8 @@ import { useAuth } from "../components/AuthContext";
 
 export default function Profile() {
   const [profile, setProfile] = useState({});
+  const [generalInfo, setGeneralInfo] = useState({});
+  const [recentTests, setRecentTests] = useState([]);
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
 
   const { logout } = useAuth();
@@ -35,9 +38,16 @@ export default function Profile() {
     const getProfileData = async () => {
       try {
         setIsLoadingProfile(true);
+
         const profileData = await profileService.getProfileData();
         setProfile(profileData);
-        console.log(profileData)
+
+        const generalInfoData = await profileService.getGeneralInfo();
+        setGeneralInfo(generalInfoData);
+
+        const testRecordsData = await testService.getRecentTests();
+        setRecentTests(testRecordsData);
+
         addMessage("Fetched your profile's data successfully!", false);
       } catch (error) {
         addMessage("Couldn't fetch your profile's data!", true);
@@ -72,17 +82,17 @@ export default function Profile() {
             <div className="w-full grid grid-cols-1 gap-3.5 sm:grid-cols-3">
               <GeneralInfoCard
                 cardTitle="Total cards"
-                cardValue="7"
+                cardValue={generalInfo.totalCards}
                 cardIcon={<StyleIcon />}
               />
               <GeneralInfoCard
                 cardTitle="Tests taken"
-                cardValue="10"
+                cardValue={generalInfo.testsTaken}
                 cardIcon={<QuizIcon />}
               />
               <GeneralInfoCard
                 cardTitle="Avg. score"
-                cardValue="95%"
+                cardValue={Math.round(generalInfo.avgScore)}
                 cardIcon={<ScoreboardIcon />}
               />
             </div>
@@ -94,10 +104,17 @@ export default function Profile() {
               Recent tests' results:
             </h2>
             <div className="w-full flex flex-col gap-2.5">
-              <TestResultCard testDate="10-10-2026" testScore={90} />
+              {/* <TestResultCard testDate="10-10-2026" testScore={90} />
               <TestResultCard testDate="10-10-2026" testScore={50} />
               <TestResultCard testDate="10-10-2026" testScore={30} />
-              <TestResultCard testDate="10-10-2026" testScore={10} />
+              <TestResultCard testDate="10-10-2026" testScore={10} /> */}
+              {recentTests.map((t) => (
+                <TestResultCard
+                  key={t.testId}
+                  testDate={t.takenAt.split("T")[0]}
+                  testScore={t.score}
+                />
+              ))}
             </div>
           </div>
 
