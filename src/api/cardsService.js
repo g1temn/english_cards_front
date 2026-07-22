@@ -17,4 +17,12 @@ export const cardsService = {
     });
     return response.data;
   },
+  createCard: async (title, phonetics, meaning) => {
+    const response = await englishCardsApiClient.post("/cards", {
+      title,
+      phonetics,
+      meaning,
+    });
+    return response.data;
+  },
 };
