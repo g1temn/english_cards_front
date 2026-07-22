@@ -18,4 +18,13 @@ export const authService = {
     const response = await englishCardsApiClient.post("/auth/refresh");
     return response.data;
   },
+
+  register: async (username, email, password) => {
+    const response = await englishCardsApiClient.post("/auth/register", {
+      username,
+      email,
+      password,
+    });
+    return response.data;
+  },
 };

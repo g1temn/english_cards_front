@@ -5,12 +5,31 @@ import StyleIcon from "@mui/icons-material/Style";
 import QuizIcon from "@mui/icons-material/Quiz";
 import ScoreboardIcon from "@mui/icons-material/Scoreboard";
 
+import { useNavigate } from "react-router-dom";
+import { useMessage } from "../components/MessageProvider";
+import { useAuth } from "../components/AuthContext";
+
 export default function Profile() {
   const profile = {
     username: "Kalish",
     email: "Kalish@Kalish.com",
     signInDate: "12-12-2025",
   };
+
+  const { logout } = useAuth();
+  const { addMessage } = useMessage();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      navigate("/");
+      await logout();
+      addMessage("Logged you successfully!", false);
+    } catch (error) {
+      addMessage("Couldn't log out!", true);
+    }
+  };
+
   return (
     <section className="w-full min-h-screen bg-bg-main px-10 pt-20">
       {/* profile name */}
@@ -61,7 +80,10 @@ export default function Profile() {
 
       {/* logout and delete account btns */}
       <div className="flex flex-col w-full mt-10 gap-2 font-plus-jakarta-sans sm:flex-row">
-        <button className=" text-xl w-full text-white bg-text-main py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit">
+        <button
+          onClick={handleLogout}
+          className=" text-xl w-full text-white bg-text-main py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit"
+        >
           Logout
         </button>
         <button className=" text-xl w-full text-white bg-red-800 py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit">
