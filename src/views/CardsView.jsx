@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
@@ -10,20 +10,40 @@ import ArrowLeftIcon from "@mui/icons-material/ArrowLeft";
 import ShuffleIcon from "@mui/icons-material/Shuffle";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
-import testCardsData from "../utils/testCardsData.json";
 import shuffleArray from "../utils/shuffleArray.js";
+
+import { cardsService } from "../api/cardsService.js";
+import { useMessage } from "../components/MessageProvider.jsx";
 
 export default function CardsView() {
   const [isSlider, setIsSlider] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
+  const [wordsData, setWordsData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const { addMessage } = useMessage();
 
-  const wordsData = testCardsData;
+  useEffect(() => {
+    const getCardsData = async () => {
+      setIsLoading(true);
+      try {
+        const cardsData = await cardsService.getCards();
+        setWordsData(cardsData);
+        addMessage("Fetched your cards successfully!", false);
+      } catch (error) {
+        setWordsData([]);
+        addMessage("Couldn't fetch your cards!", true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getCardsData();
+  }, [addMessage]);
 
   const displayedCardsData = useMemo(() => {
     if (!isShuffled) return wordsData;
-
     return shuffleArray(wordsData);
-  }, [isShuffled]);
+  }, [isShuffled, wordsData]);
 
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 
@@ -73,7 +93,14 @@ export default function CardsView() {
           </button>
         </div>
       </div>
-      {isSlider ? (
+
+      {isLoading ? (
+        <div className="text-center mt-20">Loading cards...</div>
+      ) : displayedCardsData.length === 0 ? (
+        <div className="text-center mt-20">
+          No cards found. Add one to get started!
+        </div>
+      ) : isSlider ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -88,7 +115,7 @@ export default function CardsView() {
             <ArrowLeftIcon sx={{ fontSize: 60 }} />
           </motion.button>
           <Card
-            key={displayedCardsData[currentSlideIndex].id}
+            key={displayedCardsData[currentSlideIndex].cardId}
             cardTitle={displayedCardsData[currentSlideIndex].title}
             cardPhonetics={displayedCardsData[currentSlideIndex].phonetics}
             cardMeaning={displayedCardsData[currentSlideIndex].meaning}
@@ -107,7 +134,7 @@ export default function CardsView() {
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {displayedCardsData.map((cardData) => (
             <Card
-              key={cardData.id}
+              key={cardData.cardId}
               cardTitle={cardData.title}
               cardPhonetics={cardData.phonetics}
               cardMeaning={cardData.meaning}
