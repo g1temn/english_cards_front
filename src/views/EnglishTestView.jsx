@@ -79,7 +79,6 @@ export default function EnglishTestView() {
           <h2 className="text-5xl font-bold text-center">Test</h2>
           <div>
             {questions.map((q, index) => {
-              // Safely grab the correct ID property
               const questionId = q.testQuestionId || q.id;
 
               return (
@@ -91,7 +90,7 @@ export default function EnglishTestView() {
                   onAnswerChange={(answer) =>
                     handleAnswerChange(questionId, answer)
                   }
-                  questionNumber={index + 1} // Uses the map index instead of q.index
+                  questionNumber={index + 1}
                 />
               );
             })}
