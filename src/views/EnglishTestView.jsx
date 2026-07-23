@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useMessage } from "../components/MessageProvider";
 import { testService } from "../api/testService";
 import LoadingScreen from "../components/LoadingScreen";
+import { englishCardsApiClient } from "../api/client";
 
 export default function EnglishTestView() {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ export default function EnglishTestView() {
           "Test containing " +
             questionsData.length +
             " questions was created for you!",
-          false
+          false,
         );
       } catch (error) {
         navigate("/");
@@ -44,20 +45,29 @@ export default function EnglishTestView() {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     let score = 0;
 
     questions.forEach((q) => {
-      // Safely grab the correct ID property
-      const questionId = q.testQuestionId || q.id; 
-      
+      const questionId = q.testQuestionId || q.id;
+
       if (userAnswers[questionId] === q.rightAnswer) {
         score += 1;
       }
     });
 
     const percentage = Math.round((score / questions.length) * 100);
-    navigate("/test/result", { state: { testScore: percentage } });
+
+    try {
+      const testSubmitResponse = await testService.recordTest(percentage);
+      if (testSubmitResponse != {}) {
+        navigate("/test/result", { state: { testScore: percentage } });
+        addMessage("This test's result has been recorded!", false);
+      }
+    } catch (error) {
+      navigate("/");
+      addMessage("Couldn't record this test's result", true);
+    }
   };
 
   return (
@@ -78,7 +88,9 @@ export default function EnglishTestView() {
                   questionedWord={q.questionedWord}
                   answers={q.answers}
                   selectedAnswer={userAnswers[questionId]}
-                  onAnswerChange={(answer) => handleAnswerChange(questionId, answer)}
+                  onAnswerChange={(answer) =>
+                    handleAnswerChange(questionId, answer)
+                  }
                   questionNumber={index + 1} // Uses the map index instead of q.index
                 />
               );
