@@ -9,4 +9,8 @@ export const testService = {
     const response = await englishCardsApiClient.post("/test");
     return response.data;
   },
+  getTestQuestions: async () => {
+    const response = await englishCardsApiClient.get("/test/questions");
+    return response.data;
+  },
 };
