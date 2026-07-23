@@ -1,27 +1,42 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { EnglishTestQuestion } from "../components/EnglishTestQuestion";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
+import { useMessage } from "../components/MessageProvider";
+import { testService } from "../api/testService";
+import LoadingScreen from "../components/LoadingScreen";
+import { englishCardsApiClient } from "../api/client";
 
 export default function EnglishTestView() {
-  const questions = [
-    {
-      id: 1,
-      questionedWord: "Ubiquitous",
-      answers: ["Rare", "Found everywhere", "Expensive"],
-      rightAnswer: "Found everywhere",
-    },
-    {
-      id: 2,
-      questionedWord: "Ephemeral",
-      answers: ["Lasting for a very short time", "Giant", "Glowing"],
-      rightAnswer: "Lasting for a very short time",
-    },
-  ];
-
   const navigate = useNavigate();
-
+  const { addMessage } = useMessage();
+  const [isLoading, setIsLoading] = useState(true);
+  const [questions, setQuestions] = useState([]);
   const [userAnswers, setUserAnswers] = useState({});
+
+  useEffect(() => {
+    const getTestQuestions = async () => {
+      try {
+        setIsLoading(true);
+        const questionsData = await testService.getTestQuestions();
+        setQuestions(questionsData);
+        addMessage(
+          "Test containing " +
+            questionsData.length +
+            " questions was created for you!",
+          false,
+        );
+      } catch (error) {
+        navigate("/");
+        const errorMessage = error.response?.data || error.message;
+        addMessage("Couldn't format your test: " + errorMessage, true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getTestQuestions();
+  }, []);
 
   const handleAnswerChange = (questionId, answer) => {
     setUserAnswers((prev) => ({
@@ -30,40 +45,64 @@ export default function EnglishTestView() {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     let score = 0;
 
     questions.forEach((q) => {
-      if (userAnswers[q.id] === q.rightAnswer) {
+      const questionId = q.testQuestionId || q.id;
+
+      if (userAnswers[questionId] === q.rightAnswer) {
         score += 1;
       }
     });
 
     const percentage = Math.round((score / questions.length) * 100);
 
-    navigate("/test/result", { state: { testScore: percentage } });
+    try {
+      const testSubmitResponse = await testService.recordTest(percentage);
+      if (testSubmitResponse != {}) {
+        navigate("/test/result", { state: { testScore: percentage } });
+        addMessage("This test's result has been recorded!", false);
+      }
+    } catch (error) {
+      navigate("/");
+      addMessage("Couldn't record this test's result", true);
+    }
   };
 
   return (
     <section className="w-full min-h-screen bg-bg-main px-10 font-plus-jakarta-sans text-text-main pt-20 flex flex-col">
-      <h2 className="text-5xl font-bold text-center">Test</h2>
-      <div>
-        {questions.map((q) => (
-          <EnglishTestQuestion
-            key={q.id}
-            questionedWord={q.questionedWord}
-            answers={q.answers}
-            selectedAnswer={userAnswers[q.id]}
-            onAnswerChange={(answer) => handleAnswerChange(q.id, answer)}
-          />
-        ))}
-      </div>
-      <motion.button
-        className="font-bold text-lg py-2 px-3.5 mt-8 rounded-md bg-text-main text-white ml-auto hover:brightness-90 transition ease-in duration-150"
-        onClick={handleSubmit}
-      >
-        Submit answers
-      </motion.button>
+      {isLoading ? (
+        <LoadingScreen />
+      ) : (
+        <>
+          <h2 className="text-5xl font-bold text-center">Test</h2>
+          <div>
+            {questions.map((q, index) => {
+              const questionId = q.testQuestionId || q.id;
+
+              return (
+                <EnglishTestQuestion
+                  key={questionId}
+                  questionedWord={q.questionedWord}
+                  answers={q.answers}
+                  selectedAnswer={userAnswers[questionId]}
+                  onAnswerChange={(answer) =>
+                    handleAnswerChange(questionId, answer)
+                  }
+                  questionNumber={index + 1}
+                />
+              );
+            })}
+          </div>
+          <motion.button
+            className="font-bold text-lg py-2 px-3.5 mt-8 rounded-md bg-text-main text-white ml-auto hover:brightness-90 transition ease-in duration-150"
+            onClick={handleSubmit}
+          >
+            Submit answers
+          </motion.button>
+        </>
+      )}
     </section>
   );
 }

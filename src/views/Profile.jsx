@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { profileService } from "../api/profileService";
 import { testService } from "../api/testService";
+import { localTimeFormater } from "../utils/localTimeFormater";
 
 import GeneralInfoCard from "../components/GeneralInfoCard";
 import TestResultCard from "../components/TestResultCard";
@@ -70,7 +71,7 @@ export default function Profile() {
             <h2 className="text-5xl font-bold">Hello, {profile.userName}!</h2>
             <h2 className="text-xl opacity-60">{profile.email}</h2>
             <p className="text-xl">
-              You joined our community on {profile.createdAt.split("T")[0]}
+              You joined our community on {localTimeFormater(profile.createdAt + "Z")}
             </p>
           </div>
 
@@ -104,14 +105,10 @@ export default function Profile() {
               Recent tests' results:
             </h2>
             <div className="w-full flex flex-col gap-2.5">
-              {/* <TestResultCard testDate="10-10-2026" testScore={90} />
-              <TestResultCard testDate="10-10-2026" testScore={50} />
-              <TestResultCard testDate="10-10-2026" testScore={30} />
-              <TestResultCard testDate="10-10-2026" testScore={10} /> */}
               {recentTests.map((t) => (
                 <TestResultCard
                   key={t.testId}
-                  testDate={t.takenAt.split("T")[0]}
+                  testDate={localTimeFormater(t.takenAt + "Z")}
                   testScore={t.score}
                 />
               ))}
