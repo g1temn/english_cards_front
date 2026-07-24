@@ -10,7 +10,7 @@ export default function Home() {
           English <br /> Cards
         </h1>
         <p className="font-light text-text-accent">
-          The best motherfu*ker way <br /> to learn new vocabulary <br /> if you have no money and degnity
+          The best way <br /> to learn new vocabulary <br /> if you have no money
         </p>
       </div>
       <img src={cardsImg} alt="cards" className="w-50 h-auto" />

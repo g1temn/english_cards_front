@@ -14,6 +14,7 @@ import ScoreboardIcon from "@mui/icons-material/Scoreboard";
 import { useNavigate } from "react-router-dom";
 import { useMessage } from "../components/MessageProvider";
 import { useAuth } from "../components/AuthContext";
+import { authService } from "../api/authService";
 
 export default function Profile() {
   const [profile, setProfile] = useState({});
@@ -32,6 +33,16 @@ export default function Profile() {
       addMessage("Logged you successfully!", false);
     } catch (error) {
       addMessage("Couldn't log out!", true);
+    }
+  };
+
+  const handleUserDeletion = async () => {
+    try {
+      await authService.deleteUser();
+      await logout();
+      addMessage("User has been deleted permanently!", false);
+    } catch (error) {
+      addMessage("Couldn't delete the user permanently!", true);
     }
   };
 
@@ -71,7 +82,8 @@ export default function Profile() {
             <h2 className="text-5xl font-bold">Hello, {profile.userName}!</h2>
             <h2 className="text-xl opacity-60">{profile.email}</h2>
             <p className="text-xl">
-              You joined our community on {localTimeFormater(profile.createdAt + "Z")}
+              You joined our community on{" "}
+              {localTimeFormater(profile.createdAt + "Z")}
             </p>
           </div>
 
@@ -123,7 +135,10 @@ export default function Profile() {
             >
               Logout
             </button>
-            <button className=" text-xl w-full text-white bg-red-800 py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit">
+            <button
+              onClick={handleUserDeletion}
+              className=" text-xl w-full text-white bg-red-800 py-2 px-3.5 rounded-lg font-semibold transition hover:brightness-90 duration-150 sm:max-w-fit"
+            >
               Delete Account
             </button>
           </div>
