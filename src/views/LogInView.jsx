@@ -20,7 +20,7 @@ export default function LogInView() {
       addMessage("You logged in successfully!", false)
       navigate("/");
     } catch (error) {
-      addMessage("Couldn't log in!", true);
+      addMessage("Couldn't log in! " + error.response.data, true);
     }
   }
 

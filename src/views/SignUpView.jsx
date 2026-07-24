@@ -25,7 +25,7 @@ export default function SignUpView() {
         addMessage("Passwords are not matching!", true);
       }
     } catch (error) {
-      addMessage("Couldn't register a user!", true);
+      addMessage("Couldn't register a user! " + error.response.data, true);
     }
   };
   return (

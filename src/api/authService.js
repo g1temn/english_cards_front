@@ -27,4 +27,8 @@ export const authService = {
     });
     return response.data;
   },
+  deleteUser: async () => {
+    const response = await englishCardsApiClient.delete("/auth/delete");
+    return response.data;
+  },
 };
